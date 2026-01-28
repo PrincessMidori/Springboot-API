@@ -4,6 +4,7 @@ import com.example.ahoikapptn.model.Burger
 import com.example.ahoikapptn.model.Drink
 import com.example.ahoikapptn.repository.BurgerRepository
 import com.example.ahoikapptn.repository.DrinkRepository
+import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.*
 import java.util.*
 
@@ -32,6 +33,10 @@ class MenuController(
     @GetMapping("/burgers/{id}")
     fun getBurger(@PathVariable id: String): Optional<Burger> = burgerRepo.findById(id)
 
+    @PostMapping("/burgers")
+    @ResponseStatus(HttpStatus.CREATED)
+    fun addBurger(@RequestBody burger: Burger): Burger = burgerRepo.save(burger)
+
     // drinks
 
     @GetMapping("/drinks")
@@ -49,4 +54,8 @@ class MenuController(
 
     @GetMapping("/drinks/{id}")
     fun getDrink(@PathVariable id: String): Optional<Drink> = drinkRepo.findById(id)
+
+    @PostMapping("/drinks")
+    @ResponseStatus(HttpStatus.CREATED)
+    fun addDrink(@RequestBody drink: Drink): Drink = drinkRepo.save(drink)
 }
