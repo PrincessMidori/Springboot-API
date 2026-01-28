@@ -1,0 +1,32 @@
+### Add Burger
+POST http://localhost:8080/api/menu/burgers
+Content-Type: application/json
+
+{
+  "name": "Big Burger",
+  "price": 9.99,
+  "weight": 180,
+  "isVegetarian": false,
+  "description": "This is a very tasty burger",
+  "imageUrl": "https://example.com/burger.jpg",
+  "ingredients": ["Bacon", "Tomatoes"],
+  "allergens": ["rr", "zz", "mm"],
+  "available": true
+}
+
+### Add  Drink
+POST http://localhost:8080/api/menu/drinks
+Content-Type: application/json
+
+{
+  "name": "Orange Juice",
+  "price": 5.50,
+  "imageUrl": "https://example.com/drink.jpg",
+  "description": "Fresh orange juice",
+  "size": 500,
+  "available": true
+}
+
+###
+
+GET http://localhost:8080/api/menu/burgers
